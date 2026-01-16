@@ -1,0 +1,135 @@
+/* Prevent adjustments of font size after orientation changes.  */
+html {
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  height: 100%;
+}
+
+/*---- apply a natural box layout model to all elements -------*/
+* {
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+body {
+    height: 100%;
+    font-family: $defaultFont;
+    font-weight: $mediumWeight;
+    color: $fontColor;
+}
+
+#headerWrapper {
+    background-color: $primaryColor;
+}
+header {
+    display: flex;
+    align-items: center;
+    padding: $gutter;
+    gap: $gutter;
+    span {
+        margin: 1px;
+        font-size: .9rem;
+        font-weight: $boldWeight;
+        color: $secondaryColor;
+    }
+    a{
+        color: $secondaryColor;
+        font-size: .9rem;
+        font-weight: $boldWeight;
+        margin-left: auto;
+        text-decoration: none;
+    }
+    a:hover {
+        text-decoration: underline;
+    }
+}
+
+#navWrapper {
+    background-color: $secondaryColor;
+    padding: .5rem;
+}
+
+nav {
+    ul {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+        li {
+            flex: 1;
+            margin: .5rem 0;
+            border-radius: .25rem;
+        }
+    }
+    li.active {
+        background-color: $primaryColor;
+        a {
+            color: $secondaryColor;
+            font-weight: $boldWeight;
+        }
+    }
+    a{
+        display: block;
+        padding: 0.75rem;
+        color: white;
+        text-align: center;
+        text-decoration: none;
+        &:hover {
+            background: $primaryColor;
+            border-radius: .25rem;
+            color: $secondaryColor;
+        }
+    }
+}
+
+// Main stuff here
+
+main{
+    color: black;
+    div.cardWrapper {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+    div.card {
+        margin: .25rem;
+        background-color: $secondaryColor;
+        padding: .5rem;
+        border-radius: .25rem;
+    }
+    div.card img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: .25rem .25rem 0 0 ;
+        // box-shadow: 0 0 15px rgba(0, 0, 0, 0.137);
+    }
+    div.card h2 {
+        text-align: center;
+        color: $secondaryColor;
+        backdrop-filter: blur(10px);
+        padding:.5rem;
+        margin: 0;
+        border-radius: 0 0 .25rem .25rem;
+        font-size: 1rem;
+        background-color: $primaryColor;
+        // box-shadow: 0 0 15px rgba(0, 0, 0, 0.137);
+    }
+}
+
+// footer stuff
+
+#footerWrapper {
+    background-color: $secondaryColor;
+
+}
+
+footer {
+    padding: 0.5rem $gutter;
+    text-align: center;
+    p {
+        margin: 0;
+        font-weight: $mediumWeight;
+        color: #fff;
+    }
+}
